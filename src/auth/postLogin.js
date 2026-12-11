@@ -2,7 +2,11 @@ import api from '../lib/api.js'
 import { supabase, hasSupabaseConfig } from '../lib/supabase.js'
 
 const CRM_BASE_URL = (import.meta.env.VITE_CRM_BASE_URL || 'https://crm.vitaloop.today').replace(/\/$/, '')
-const APP_BASE_URL = (import.meta.env.VITE_APP_BASE_URL || 'https://ua.vitaloop.today').replace(/\/$/, '')
+// A staging build variable must never send a public UA user to loopback.
+const configuredAppBaseUrl = (import.meta.env.VITE_APP_BASE_URL || 'https://ua.vitaloop.today').replace(/\/$/, '')
+const APP_BASE_URL = typeof window !== 'undefined' && window.location.hostname.toLowerCase() === 'ua.vitaloop.today'
+  ? 'https://ua.vitaloop.today'
+  : configuredAppBaseUrl
 const CRM_ROLES = new Set(['super_admin', 'admin', 'org_admin', 'org_owner', 'client_admin', 'manager', 'practitioner'])
 
 export const AUTH_POST_LOGIN_PATH = import.meta.env.VITE_AUTH_POST_LOGIN_PATH || `${CRM_BASE_URL}/auth/post-login`
