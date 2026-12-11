@@ -6,7 +6,7 @@
   "description": "Standalone Ukrainian VITALOOP frontend for ua.vitaloop.today.",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node ./scripts/generate-crawler-pages.mjs",
+    "build": "vite build && node ./scripts/generate-crawler-pages.mjs && node ./scripts/assert-public-origins.mjs",
     "preview": "vite preview",
     "lint": "eslint src --ext .js,.jsx,.ts,.tsx"
   },
